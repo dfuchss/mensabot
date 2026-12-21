@@ -34,6 +34,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <main.class>org.fuchss.matrix.mensa.MainKt</main.class>
+        <serialization.version>1.13.0</serialization.version>
     </properties>
 
     <dependencyManagement>
@@ -42,6 +43,14 @@
                 <groupId>dev.langchain4j</groupId>
                 <artifactId>langchain4j-bom</artifactId>
                 <version>1.25.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Align ALL kotlinx-serialization artifacts (matrix-bot-base, trixnity, lognity, ktor) to one version -->
+            <dependency>
+                <groupId>org.jetbrains.kotlinx</groupId>
+                <artifactId>kotlinx-serialization-bom</artifactId>
+                <version>${serialization.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -60,7 +69,7 @@
         <dependency>
             <groupId>org.fuchss</groupId>
             <artifactId>matrix-bot-base</artifactId>
-            <version>0.20.0</version>
+            <version>0.20.1</version>
         </dependency>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
